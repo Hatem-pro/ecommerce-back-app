@@ -1,0 +1,15 @@
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Détecte automatiquement les fichiers texte et normalise les fins de ligne
+* text=auto
+
+# Force les fichiers Java, XML et YML à utiliser le format LF (standard Linux/Docker)
+*.java text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.properties text eol=lf
+
+# Les fichiers binaires (images, jar) ne doivent pas être touchés
+*.jar binary
+*.png binary
