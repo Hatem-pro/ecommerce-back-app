@@ -22,8 +22,6 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 import com.hh.ecommerce.common.exception.BusinessException;
 import com.hh.ecommerce.product.adapter.ProductWebAdapter;
-import com.hh.ecommerce.product.exception.InvalidProductPriceException;
-import com.hh.ecommerce.product.exception.InvalidProductQuantityException;
 import com.hh.ecommerce.product.exception.ProductCodeAlreadyExistsException;
 import com.hh.ecommerce.product.exception.ProductNameAlreadyExistsException;
 import com.hh.ecommerce.product.mapper.CreateProductRequestMapperImpl;
@@ -133,57 +131,13 @@ class CreateProductIntegrationTest {
                 new ProductNameAlreadyExistsException("nomProduit"));
     }
     
-    @DisplayName("Quand on tente de créer un produit avec un prix ou une quantité invalides, "
-            + "alors la sauvegarde du produit échoue et le code 400 est renvoyé.")
+    @DisplayName("Quand on tente de créer un produit avec des données en entrée invalides, alors le code 400 est renvoyé directement.")
     @ParameterizedTest
     @MethodSource("provideExceptionsFor400")
-    void shouldReturn400(BusinessException exception) throws Exception {
+    void shouldReturn400(String json) throws Exception {
         
         // GIVEN
-        var json = """
-                {
-                    "name": "nomProduit",
-                    "category": "categorieProduit",
-                    "description": "Desciption produit",
-                    "price": -50,
-                    "code": "codeProduit",
-                    "quantity": -20,
-                    "image": "imageProduit"
-                }
-                """;
-        
-        // stub
-        Mockito.when(createProductPort.createProduct(ArgumentMatchers.any())).thenThrow(exception);
 
-        // WHEN THEN
-        mockMvc.perform(MockMvcRequestBuilders.post("/api/products")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andExpect(MockMvcResultMatchers.status().isBadRequest());
-    }
-    
-    private static Stream<BusinessException> provideExceptionsFor400() {
-        return Stream.of(
-                new InvalidProductPriceException(BigDecimal.valueOf(-50)),
-                new InvalidProductQuantityException(-20));
-    }
-    
-    @DisplayName("Quand on tente de créer un produit avec des données en entrée invalides, alors le code 400 est renvoyé directement.")
-    @Test
-    void shouldReturn400BeforeCallDomain() throws Exception {
-        
-        // GIVEN
-        var json = """
-                {
-                    "name": "",
-                    "category": "",
-                    "description": "",
-                    "price": -50,
-                    "code": "",
-                    "quantity": -20,
-                    "image": ""
-                }
-                """;
         // WHEN THEN
         mockMvc.perform(MockMvcRequestBuilders.post("/api/products")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -191,5 +145,86 @@ class CreateProductIntegrationTest {
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
         
         Mockito.verify(createProductPort, Mockito.never()).createProduct(ArgumentMatchers.any());
+    }
+    
+    private static Stream<String> provideExceptionsFor400() {
+        return Stream.of(
+                """
+                {
+                    "name": "",
+                    "category": "categorieProduit",
+                    "description": "Desciption produit",
+                    "price": 50,
+                    "code": "codeProduit",
+                    "quantity": 20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "",
+                    "description": "Desciption produit",
+                    "price": 50,
+                    "code": "codeProduit",
+                    "quantity": 20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "categorieProduit",
+                    "description": "",
+                    "price": 50,
+                    "code": "codeProduit",
+                    "quantity": 20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "categorieProduit",
+                    "description": "Desciption produit",
+                    "price": -50,
+                    "code": "codeProduit",
+                    "quantity": 20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "categorieProduit",
+                    "description": "Desciption produit",
+                    "price": 50,
+                    "code": "",
+                    "quantity": 20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "categorieProduit",
+                    "description": "Desciption produit",
+                    "price": 50,
+                    "code": "codeProduit",
+                    "quantity": -20,
+                    "image": "imageProduit"
+                }
+                """,
+                """
+                {
+                    "name": "nomProduit",
+                    "category": "categorieProduit",
+                    "description": "Desciption produit",
+                    "price": 50,
+                    "code": "codeProduit",
+                    "quantity": 20,
+                    "image": ""
+                }
+                """);
     }
 }

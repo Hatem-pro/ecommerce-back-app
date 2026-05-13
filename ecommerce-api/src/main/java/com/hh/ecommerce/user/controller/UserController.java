@@ -21,6 +21,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+/**
+ * Controlleur de l'API Users.
+ */
 @RestController
 @Tag(name = "Users", description = "API permmettant la gestion des utilisateurs")
 @RequestMapping("/api/users")
@@ -34,9 +37,12 @@ public class UserController {
     
     @Operation(summary = "Créer un user")
     @ApiResponses(value = { 
-            @ApiResponse(responseCode = "201", description = "User créé", content = @Content(schema = @Schema(implementation = UserDto.class))),
-            @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-            @ApiResponse(responseCode = "409", description = "Duplication d'une donnée devant être unique", content = @Content(schema = @Schema(implementation = ProblemDetail.class))) })
+            @ApiResponse(responseCode = "201", description = "User créé", content = @Content(
+                    schema = @Schema(implementation = UserDto.class))),
+            @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "409", description = "Duplication d'une donnée devant être unique", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class))) })
     @PostMapping
     public ResponseEntity<UserDto> createUser(@Valid @RequestBody CreateUserRequestDto userRequest) {
         

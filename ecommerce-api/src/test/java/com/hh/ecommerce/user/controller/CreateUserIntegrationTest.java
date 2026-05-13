@@ -1,9 +1,13 @@
 package com.hh.ecommerce.user.controller;
 
 
+import java.util.stream.Stream;
+
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,14 +95,11 @@ public class CreateUserIntegrationTest {
     }
     
     @DisplayName("Quand on tente de créer un user avec des données en entrée invalides, alors le code 400 est renvoyé directement.")
-    @Test
-    void shouldReturn400BeforeCallDomain() throws Exception {
+    @ParameterizedTest
+    @MethodSource("provideExceptionsFor400")
+    void shouldReturn400BeforeCallDomain(String json) throws Exception {
         
         // GIVEN
-        var username = "username";
-        var password = "Azerty123";
-        var email = "toto@exemple.com";
-        var json = "{ \"username\": \"\", \"email\": \"%s\", \"password\": \"%s\" }".formatted(username, email, password);
         
         // WHEN THEN
         mockMvc.perform(MockMvcRequestBuilders.post("/api/users")
@@ -107,6 +108,13 @@ public class CreateUserIntegrationTest {
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
         
         Mockito.verify(createUserPort, Mockito.never()).execute(ArgumentMatchers.any());
+    }
+    
+    private static Stream<String> provideExceptionsFor400() {
+        return Stream.of(
+                "{ \"username\": \"\", \"email\": \"toto@exemple.com\", \"password\": \"Azerty123\" }",
+                "{ \"username\": \"username\", \"email\": \"\", \"password\": \"Azerty123\" }",
+                "{ \"username\": \"username\", \"email\": \"toto@exemple.com\", \"password\": \"\" }");
     }
 
 }

@@ -14,5 +14,11 @@ import com.hh.ecommerce.user.model.CartItem;
 @Mapper(componentModel = "spring", nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS)
 public interface CartItemMapper {
 
+    /**
+     * Transforme une liste de {@link CartItem} en liste de {@link CartItemDto}.
+     * 
+     * @param models {@link CartItem}
+     * @return Liste de {@link CartItemDto}
+     */
     List<CartItemDto> toDtos(List<CartItem> models);
 }

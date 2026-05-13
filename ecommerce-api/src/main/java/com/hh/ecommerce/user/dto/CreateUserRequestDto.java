@@ -7,7 +7,10 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-@Schema(name = "CreateUserRequestDto", description = "Objet DTO pour la creation d'un utilisateur")
+/**
+ * Objet DTO pour la creation d'un utilisateur.
+ */
+@Schema(name = "CreateUserRequestDto", description = "Objet DTO pour la creation d'un utilisateur.")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CreateUserRequestDto(
         
@@ -17,6 +20,7 @@ public record CreateUserRequestDto(
         String email,
         
         @Schema(description = "Nom d'utilisateur au sein de l'application", example = "User1")
+        @NotBlank(message = "L'email est obligatoire")
         @Size(max = 40, message = "La taille du nom d'utilisateur ne peut contenir plus de 40 caracteres")
         String username,
         
