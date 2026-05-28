@@ -13,5 +13,11 @@ import com.hh.ecommerce.user.model.CreateUserCommand;
 @Mapper(componentModel = "spring", nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS)
 public interface CreateUserRequestMapper {
 
+    /**
+     * Transforme un {@link CreateUserCommand} en {@link CreateUserRequestDto}.
+     * 
+     * @param dto {@link CreateUserRequestDto}
+     * @return {@link CreateUserCommand}
+     */
     CreateUserCommand toModel(CreateUserRequestDto dto);
 }

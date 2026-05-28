@@ -1,4 +1,4 @@
-package com.hh.ecommerce.user.application;
+package com.hh.ecommerce.user.service;
 
 import java.util.UUID;
 
@@ -8,13 +8,21 @@ import com.hh.ecommerce.user.exception.UserNotFoundException;
 import com.hh.ecommerce.user.port.input.IRemoveFromCartPort;
 import com.hh.ecommerce.user.port.output.IUserRepositoryPort;
 
+/**
+ * Service d'application pour le cas d'utilisation : Retirer du panier de l'utilisateur.
+ */
 public class RemoveFromCart implements IRemoveFromCartPort {
-
 
     private final IUserRepositoryPort userRepository;
     
     private final IProductRepositoryPort productRepositoryPort;
     
+    /**
+     * Constructeur.
+     * 
+     * @param userRepository {@link IUserRepositoryPort}
+     * @param productRepositoryPort {@link IProductRepositoryPort}
+     */
     public RemoveFromCart(IUserRepositoryPort userRepository, IProductRepositoryPort productRepositoryPort) {
         this.userRepository = userRepository;
         this.productRepositoryPort = productRepositoryPort;
@@ -38,5 +46,4 @@ public class RemoveFromCart implements IRemoveFromCartPort {
        userRepository.save(optionalUser.get());
 
     }
-
 }

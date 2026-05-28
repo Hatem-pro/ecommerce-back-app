@@ -10,6 +10,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
+/**
+ * Objet DTO pour la requête de création de produit.
+ */
 @Schema(name = "CreateProductRequestDto", description = "Objet DTO pour la requête de création de produit.")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CreateProductRequestDto(
@@ -26,7 +29,7 @@ public record CreateProductRequestDto(
         @NotBlank(message = "La catégorie est obligatoire")
         String category,
         
-        @Schema(description = "Description du produit", example = "Outil principale chez les sorciers. Elle permet de lancer des sorts")
+        @Schema(description = "Description du produit", example = "Outil principale chez les sorciers.")
         @NotBlank(message = "La description est obligatoire")
         String description,
         

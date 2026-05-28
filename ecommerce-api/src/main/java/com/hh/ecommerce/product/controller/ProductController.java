@@ -31,6 +31,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+/**
+ * Controlleur de l'API Products.
+ */
 @RestController
 @Tag(name = "Products", description = "API permmettant la gestion des produits")
 @RequestMapping("/api/products")
@@ -39,7 +42,7 @@ public class ProductController {
     private ProductWebAdapter productWebAdapter;
 
     /**
-     * Constructeur
+     * Constructeur.
      * 
      * @param productWebAdapter : {@link ProductWebAdapter}
      */
@@ -49,7 +52,8 @@ public class ProductController {
     
     @Operation(summary = "Récupérer le catalogue des produits")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Catalogue récupéré", content = @Content(array = @ArraySchema(schema = @Schema(implementation = ProductDto.class))))
+        @ApiResponse(responseCode = "200", description = "Catalogue récupéré", content = @Content(
+                array = @ArraySchema(schema = @Schema(implementation = ProductDto.class))))
     })
     @GetMapping
     public ResponseEntity<List<ProductDto>> getAllProducts() {
@@ -60,10 +64,15 @@ public class ProductController {
     }
 
     @Operation(summary = "Créer un produit")
-    @ApiResponses(value = { 
-            @ApiResponse(responseCode = "201", description = "Produit créé", content = @Content(schema = @Schema(implementation = ProductDto.class))),
-            @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-            @ApiResponse(responseCode = "409", description = "Duplication d'une donnée devant être unique", content = @Content(schema = @Schema(implementation = ProblemDetail.class))) })
+    @ApiResponses(
+            value = { 
+            @ApiResponse(responseCode = "201", description = "Produit créé", content = @Content(
+                    schema = @Schema(implementation = ProductDto.class))),
+            @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(
+                    responseCode = "409", description = "Duplication d'une donnée devant être unique", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class))) })
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@Valid @RequestBody CreateProductRequestDto productRequest) {
         
@@ -84,11 +93,15 @@ public class ProductController {
     @Operation(summary = "Ajouter une quantité au stock d'un produit")
     @ApiResponses(value = {
         @ApiResponse(responseCode = "204", description = "Stock augmenté"),
-        @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+        @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(
+                schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(
+                schema = @Schema(implementation = ProblemDetail.class)))
     })
     @PatchMapping("/{internalReference}/increase-stock")
-    public ResponseEntity<Void> increaseStock(@PathVariable UUID internalReference, @Valid @RequestBody UpdateQuantityRequestDto updateQuantityRequest) {
+    public ResponseEntity<Void> increaseStock(
+            @PathVariable UUID internalReference, 
+            @Valid @RequestBody UpdateQuantityRequestDto updateQuantityRequest) {
         
         productWebAdapter.increaseStock(internalReference, updateQuantityRequest);
         return ResponseEntity.noContent().build();
@@ -97,11 +110,15 @@ public class ProductController {
     @Operation(summary = "Retirer une quantité au stock d'un produit")
     @ApiResponses(value = {
         @ApiResponse(responseCode = "204", description = "Stock diminué"),
-        @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+        @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(
+                schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(
+                schema = @Schema(implementation = ProblemDetail.class)))
     })
     @PatchMapping("/{internalReference}/decrease-stock")
-    public ResponseEntity<Void> decreaseStock(@PathVariable UUID internalReference, @Valid @RequestBody UpdateQuantityRequestDto updateQuantityRequest) {
+    public ResponseEntity<Void> decreaseStock(
+            @PathVariable UUID internalReference, 
+            @Valid @RequestBody UpdateQuantityRequestDto updateQuantityRequest) {
         
         productWebAdapter.decreaseStock(internalReference, updateQuantityRequest);
         return ResponseEntity.noContent().build();
@@ -110,7 +127,8 @@ public class ProductController {
     @Operation(summary = "Supprimer un produit")
     @ApiResponses(value = {
         @ApiResponse(responseCode = "204", description = "Produit supprimé"),
-        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+        @ApiResponse(responseCode = "404", description = "Produit introuvable", content = @Content(
+                schema = @Schema(implementation = ProblemDetail.class)))
     })
     @DeleteMapping("/{internalReference}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

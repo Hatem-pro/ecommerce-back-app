@@ -8,39 +8,39 @@ import com.hh.ecommerce.product.exception.InvalidProductPriceException;
 import com.hh.ecommerce.product.exception.InvalidProductQuantityException;
 import com.hh.ecommerce.product.exception.MissingProductDataException;
 
+/**
+ * Domaine produit.
+ */
 public class Product {
 
-    /** Référence interne du produit */
+    /** Référence interne du produit. */
     private final UUID internalReference;
 
-    /** Code du produit */
+    /** Code du produit. */
     private final String code;
 
-    /** Identifiant fonctionnel du produit */
+    /** Identifiant fonctionnel du produit. */
     private final String name;
 
-    /** Description du produit */
+    /** Description du produit. */
     private final String description;
 
-    /** Identifiant permettant de retrouver l'image dans un gestionnaire de fichier */
+    /** Identifiant permettant de retrouver l'image dans un gestionnaire de fichier. */
     private final String image;
 
-    /** Catégorie de produit */
+    /** Catégorie de produit. */
     private final String category;
 
-    /** Prix du produit */
+    /** Prix du produit. */
     private final BigDecimal price;
 
-    /** Quantité disponible */
+    /** Quantité disponible. */
     private int quantity;
 
-    /** Note attribuée au produit allant de 0 à 5 */
-    // private final Integer rating;
-
-    /** Version de l'instance */
+    /** Version de l'instance. */
     private long version;
     
-    /** Donnée technique : Vaut true dès qu'une modification a été apporté sur l'objet courant */
+    /** Donnée technique : Vaut true dès qu'une modification a été apporté sur l'objet courant. */
     private boolean isDirty = false;
 
     private Product(Builder builder) {
@@ -57,6 +57,7 @@ public class Product {
     
     /**
      * Ajoute une quantité à la quantité existante.
+     * 
      * @param quantity : int contenant la quantité à ajouter.
      */
     public void increaseStock(int quantity) {
@@ -71,6 +72,7 @@ public class Product {
     
     /**
      * Retire une quantité à la quantité existante.
+     * 
      * @param quantity : int contenant la quantité à ajouter.
      */
     public void decreaseStock(int quantity) {
@@ -98,58 +100,117 @@ public class Product {
         }
     }
 
+    /**
+     * Getter de internalReference.
+     * 
+     * @return {@link UUID}
+     */
     public UUID getInternalReference() {
         return internalReference;
     }
 
+    /**
+     * Getter de code.
+     * 
+     * @return {@link String}
+     */
     public String getCode() {
         return code;
     }
 
+    /**
+     * Getter de name.
+     * 
+     * @return {@link String}
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Getter de description.
+     * 
+     * @return {@link String}
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Getter de image.
+     * 
+     * @return {@link String}
+     */
     public String getImage() {
         return image;
     }
 
+    /**
+     * Getter de category.
+     * 
+     * @return {@link String}
+     */
     public String getCategory() {
         return category;
     }
 
+    /**
+     * Getter de price.
+     * 
+     * @return {@link BigDecimal}
+     */
     public BigDecimal getPrice() {
         return price;
     }
 
+    /**
+     * Getter de quantity.
+     * 
+     * @return {@link int}
+     */
     public int getQuantity() {
         return quantity;
     }
 
+    /**
+     * Getter de version.
+     * 
+     * @return {@link long}
+     */
     public long getVersion() {
         return version;
     }
     
+    /**
+     * Redéfinition de la méthode equals : Vérifie l'égalité des champs.
+     * 
+     * @param other {@link Product}
+     * @return boolean
+     */
     public boolean equals(Product other) {
-        return this.internalReference.equals(other.internalReference) &&
-                this.code.equals(other.code) &&
-                this.name.equals(other.name) &&
-                this.description.equals(other.description) &&
-                this.image.equals(other.image) &&
-                this.category.equals(other.category) &&
-                this.price.equals(other.price) &&
-                this.quantity == other.quantity &&
-                this.version == other.version;
+        return this.internalReference.equals(other.internalReference) 
+                && this.code.equals(other.code)
+                && this.name.equals(other.name)
+                && this.description.equals(other.description)
+                && this.image.equals(other.image)
+                && this.category.equals(other.category)
+                && this.price.equals(other.price)
+                && this.quantity == other.quantity
+                && this.version == other.version;
     }
 
+    /**
+     * Initialise un Builder de la classe.
+     * 
+     * @return {@link Builder}
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder de la classe {@link Product}.
+     */
     public static class Builder {
 
         private UUID internalReference;
@@ -162,51 +223,110 @@ public class Product {
         private int quantity;
         private long version;
 
+        /**
+         * Ajoute 'internalReference' au builder.
+         * 
+         * @param internalReference {@link String}
+         * @return {@link Builder}
+         */
         public Builder internalReference(UUID internalReference) {
             this.internalReference = internalReference;
             return this;
         }
 
+        /**
+         * Ajoute 'code' au builder.
+         * 
+         * @param code {@link String}
+         * @return {@link Builder}
+         */
         public Builder code(String code) {
             this.code = code;
             return this;
         }
 
+        /**
+         * Ajoute 'name' au builder.
+         * 
+         * @param name {@link String}
+         * @return {@link Builder}
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
+        /**
+         * Ajoute 'description' au builder.
+         * 
+         * @param description {@link String}
+         * @return {@link Builder}
+         */
         public Builder description(String description) {
             this.description = description;
             return this;
         }
 
+        /**
+         * Ajoute 'image' au builder.
+         * 
+         * @param image {@link String}
+         * @return {@link Builder}
+         */
         public Builder image(String image) {
             this.image = image;
             return this;
         }
 
+        /**
+         * Ajoute 'category' au builder.
+         * 
+         * @param category {@link String}
+         * @return {@link Builder}
+         */
         public Builder category(String category) {
             this.category = category;
             return this;
         }
 
+        /**
+         * Ajoute 'price' au builder.
+         * 
+         * @param price {@link BigDecimal}
+         * @return {@link Builder}
+         */
         public Builder price(BigDecimal price) {
             this.price = price;
             return this;
         }
 
+        /**
+         * Ajoute 'quantity' au builder.
+         * 
+         * @param quantity {@link int}
+         * @return {@link Builder}
+         */
         public Builder quantity(int quantity) {
             this.quantity = quantity;
             return this;
         }
 
+        /**
+         * Ajoute 'version' au builder.
+         * 
+         * @param version {@link long}
+         * @return {@link Builder}
+         */
         public Builder version(long version) {
             this.version = version;
             return this;
         }
 
+        /**
+         * Initialise le {@link Product}.
+         * 
+         * @return {@link Product}
+         */
         public Product build() {
 
             MissingProductDataException.checkPresence(category, "category");

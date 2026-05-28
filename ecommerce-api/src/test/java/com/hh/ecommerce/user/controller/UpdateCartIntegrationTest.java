@@ -41,7 +41,7 @@ public class UpdateCartIntegrationTest {
     
     @DisplayName("Quand on demande à ajouter une quantité de produit dans le panier, alors le panier est mis à jour et le code http 204 est retourné.")
     @Test
-    void shouldUpdateProductAndReturn204() throws Exception {
+    void shoulAddToCartAndReturn204() throws Exception {
         
         // GIVEN
         var internalReference = UUID.randomUUID();
@@ -56,6 +56,25 @@ public class UpdateCartIntegrationTest {
                 .andExpect(MockMvcResultMatchers.status().isNoContent());
 
         Mockito.verify(addToCart).execute(email, internalReference, quantity);
+    }
+    
+    @DisplayName("Quand on demande à retirer une quantité de produit dans le panier, alors le panier est mis à jour et le code http 204 est retourné.")
+    @Test
+    void shouldRemoveFromCartAndReturn204() throws Exception {
+        
+        // GIVEN
+        var internalReference = UUID.randomUUID();
+        var quantity = -4;
+        var email = "toto@exemple.com";
+        var json = "{ \"email\": \"%s\", \"quantity\": %d }".formatted(email, quantity);
+
+        // WHEN & THEN
+        mockMvc.perform(MockMvcRequestBuilders.patch("/api/cart/items/{uuid}", internalReference)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(MockMvcResultMatchers.status().isNoContent());
+
+        Mockito.verify(removeFromCart).execute(email, internalReference, Math.abs(quantity));
     }
     
     @DisplayName("Quand on demande à augmenter le stock d'un utilisateur qui n'existe pas, alors la mis à jour échoue et le code http 404 est retourné.")

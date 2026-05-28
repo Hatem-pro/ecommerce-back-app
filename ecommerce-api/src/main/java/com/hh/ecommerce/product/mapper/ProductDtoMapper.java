@@ -9,14 +9,24 @@ import com.hh.ecommerce.product.dto.ProductDto;
 import com.hh.ecommerce.product.model.Product;
 
 /**
- * Mapper permettant la transformation de {@link ProductDto} en {@link Product} et inversement.
+ * Mapper permettant la transformation de {@link Product} en {@link ProductDto} et inversement.
  */
 @Mapper(componentModel = "spring", nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS)
 public interface ProductDtoMapper {
-
-    Product toModel(ProductDto dto);
     
+    /**
+     * Transforme un {@link Product} en {@link ProductDto}.
+     * 
+     * @param model {@link Product}
+     * @return {@link ProductDto}
+     */
     ProductDto toDto(Product model);
     
+    /**
+     * Transforme une liste de {@link Product} en liste de {@link ProductDto}.
+     * 
+     * @param model {@link Product}
+     * @return Liste de {@link ProductDto}
+     */
     List<ProductDto> toDtos(List<Product> model);
 }

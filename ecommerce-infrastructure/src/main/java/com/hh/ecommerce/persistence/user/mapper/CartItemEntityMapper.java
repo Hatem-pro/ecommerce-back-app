@@ -1,16 +1,18 @@
 package com.hh.ecommerce.persistence.user.mapper;
 
-
 import org.springframework.stereotype.Component;
 
 import com.hh.ecommerce.persistence.user.entity.CartItemEntity;
 import com.hh.ecommerce.user.model.CartItem;
 
+/**
+ * Mapper permettant la transformation de {@link CartItem} en {@link CartItemEntity} et inversement.
+ */
 @Component
 public class CartItemEntityMapper {
 
     /**
-     * Crée un model à partir de l'entity
+     * Crée un model à partir de l'entity.
      * 
      * @param entity {@link CartItemEntity}
      * @return {@link CartItem}
@@ -27,7 +29,7 @@ public class CartItemEntityMapper {
     }
 
     /**
-     * Crée une entity à partir du model
+     * Crée une entity à partir du model.
      * 
      * @param model {@link CartItem}
      * @return {@link CartItemEntity}

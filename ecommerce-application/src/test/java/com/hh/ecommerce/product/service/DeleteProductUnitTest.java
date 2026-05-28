@@ -1,4 +1,4 @@
-package com.hh.ecommerce.product.application;
+package com.hh.ecommerce.product.service;
 
 import java.util.UUID;
 
@@ -28,7 +28,7 @@ public class DeleteProductUnitTest {
 
     @BeforeEach
     void setUp() {
-        this.deleteProductService = new ProductService(productRepository);
+        this.deleteProductService = new DeleteProduct(productRepository);
     }
     
     @DisplayName("Quand on supprime un produit, alors le produit est supprimé du catalogue.")

@@ -27,6 +27,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 
+/**
+ * Controlleur de l'API Cart.
+ */
 @RestController
 @Tag(name = "Cart", description = "API permmettant la gestion des paniers")
 @RequestMapping("/api/cart/items")
@@ -40,7 +43,8 @@ private CartWebAdapter cartWebAdapter;
     
     @Operation(summary = "Récupérer le panier")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Panier récupéré", content = @Content(array = @ArraySchema(schema = @Schema(implementation = CartItemDto.class))))
+        @ApiResponse(responseCode = "200", description = "Panier récupéré", content = @Content(
+                array = @ArraySchema(schema = @Schema(implementation = CartItemDto.class))))
     })
     @GetMapping
     public ResponseEntity<List<CartItemDto>> getCart(@RequestParam @Email String email) {
@@ -51,13 +55,17 @@ private CartWebAdapter cartWebAdapter;
     @Operation(summary = "Ajoute ou retire une quantité de produit du panier")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Panié modifié"),
-            @ApiResponse(responseCode = "404", description = "Utilisateur introuvable", content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-            @ApiResponse(responseCode = "400", description = "Quantité invalide", content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+            @ApiResponse(responseCode = "404", description = "Utilisateur introuvable", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "400", description = "Quantité invalide", content = @Content(
+                    schema = @Schema(implementation = ProblemDetail.class)))
         })
     @PatchMapping("/{productRef}")
-    public ResponseEntity<Void> addOrRemoveToCart(@PathVariable UUID productRef, @Valid @RequestBody UpdateUserCartRequestDto dataIn) {
+    public ResponseEntity<Void> addOrRemoveToCart(
+            @PathVariable UUID productRef, 
+            @Valid @RequestBody UpdateUserCartRequestDto dataIn) {
 
-        cartWebAdapter.addOrRemoveToCart(productRef,dataIn);
+        cartWebAdapter.addOrRemoveToCart(productRef, dataIn);
         return ResponseEntity.noContent().build(); 
     }
 }

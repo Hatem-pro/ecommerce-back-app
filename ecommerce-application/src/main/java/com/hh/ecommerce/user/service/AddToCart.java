@@ -1,4 +1,4 @@
-package com.hh.ecommerce.user.application;
+package com.hh.ecommerce.user.service;
 
 import java.util.UUID;
 
@@ -8,12 +8,21 @@ import com.hh.ecommerce.user.exception.UserNotFoundException;
 import com.hh.ecommerce.user.port.input.IAddToCartPort;
 import com.hh.ecommerce.user.port.output.IUserRepositoryPort;
 
+/**
+ * Service d'application pour le cas d'utilisation : Ajout au panier de l'utilisateur.
+ */
 public class AddToCart implements IAddToCartPort {
 
     private final IUserRepositoryPort userRepository;
     
     private final IProductRepositoryPort productRepositoryPort;
     
+    /**
+     * Constructeur.
+     * 
+     * @param userRepository {@link IUserRepositoryPort}
+     * @param productRepositoryPort {@link IProductRepositoryPort}
+     */
     public AddToCart(IUserRepositoryPort userRepository, IProductRepositoryPort productRepositoryPort) {
         this.userRepository = userRepository;
         this.productRepositoryPort = productRepositoryPort;
@@ -36,5 +45,4 @@ public class AddToCart implements IAddToCartPort {
         optionalUser.get().addProductToUserCart(productInternalReference, quantity);
         userRepository.save(optionalUser.get());
     }
-
 }

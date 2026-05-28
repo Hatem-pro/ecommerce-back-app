@@ -1,4 +1,4 @@
-package com.hh.ecommerce.product.application;
+package com.hh.ecommerce.product.service;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -33,7 +33,7 @@ class UpdateStockProductUnitTest {
     
     @BeforeEach
     void setUp() {
-        this.updateStockProduct = new ProductService(productRepository);
+        this.updateStockProduct = new UpdateStockProduct(productRepository);
     }
     
     @DisplayName("Quand on ajoute du stock à un produit, alors la mise à jour du produit est lancée avec le stock augmenté de la quantité et la version incrémentée.")

@@ -15,6 +15,10 @@ import com.hh.ecommerce.product.port.input.IDeleteProduct;
 import com.hh.ecommerce.product.port.input.IGetProducts;
 import com.hh.ecommerce.product.port.input.IUpdateStockProduct;
 
+/**
+ * Adapteur permettant la liaison entre la couche API et la couche APPLICATION pour les cas
+ * d'utilisations liés aux Produits.
+ */
 @Component
 public class ProductWebAdapter {
 
@@ -30,6 +34,16 @@ public class ProductWebAdapter {
     
     private ProductDtoMapper productMapper;
     
+    /**
+     * Constructeur.
+     * 
+     * @param createProductPort {@link ICreateProduct}
+     * @param getProductsPort {@link IGetProducts}
+     * @param updateStockProductPort {@link IUpdateStockProduct}
+     * @param deleteProductPort {@link IDeleteProduct}
+     * @param createProductRequestMapper {@link CreateProductRequestMapper}
+     * @param productMapper {@link ProductDtoMapper}
+     */
     public ProductWebAdapter(
             ICreateProduct createProductPort, 
             IGetProducts getProductsPort, 
@@ -46,7 +60,12 @@ public class ProductWebAdapter {
         this.productMapper = productMapper;
     }
     
-    
+    /**
+     * Adapteur pour le cas d'utilisation : Création d'un produit.
+     * 
+     * @param createProductRequestDto : {@link CreateProductRequestDto}
+     * @return {@link ProductDto}
+     */
     public ProductDto createProduct(CreateProductRequestDto createProductRequestDto) {
         
         var createProductCommand = createProductRequestMapper.toModel(createProductRequestDto);
@@ -54,25 +73,44 @@ public class ProductWebAdapter {
         return productMapper.toDto(productOut);
     }
 
-
+    /**
+     * Adapteur pour le cas d'utilisation : Récupération du catalogue produit.
+     * 
+     * @return Liste de {@link ProductDto}
+     */
     public List<ProductDto> get() {
         
         var catalogue = getProductsPort.get();
         return productMapper.toDtos(catalogue);
     }
 
-
+    /**
+     * Adapteur pour le cas d'utilisation : Supression d'un produit par 'internalReference'.
+     * 
+     * @param internalReference {@link UUID}
+     */
     public void delete(UUID internalReference) {
 
         deleteProductPort.delete(internalReference);
     }
 
-
+    /**
+     * Adapteur pour le cas d'utilisation : Augmentation du stocke d'un produit.
+     * 
+     * @param internalReference {@link UUID}
+     * @param updateQuantityRequestDto {@link UpdateQuantityRequestDto}
+     */
     public void increaseStock(UUID internalReference, UpdateQuantityRequestDto updateQuantityRequestDto) {
 
         updateStockProductPort.increaseStock(internalReference, updateQuantityRequestDto.delta());
     }
     
+    /**
+     * Adapteur pour le cas d'utilisation : Diminution du stocke d'un produit.
+     * 
+     * @param internalReference {@link UUID}
+     * @param updateQuantityRequestDto {@link UpdateQuantityRequestDto}
+     */
     public void decreaseStock(UUID internalReference, UpdateQuantityRequestDto updateQuantityRequestDto) {
 
         updateStockProductPort.decreaseStock(internalReference, updateQuantityRequestDto.delta());

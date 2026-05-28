@@ -11,9 +11,19 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.hh.ecommerce.persistence.product.entity.ProductEntity;
 import com.hh.ecommerce.persistence.product.repository.JpaProductRepository;
 
+/**
+ * Remplissage de la bdd avec des données.
+ */
 @Configuration
 public class DataInitializer {
     
+    /**
+     * Remplissage de la bdd avec des produits.
+     * 
+     * @param productRepository {@link JpaProductRepository}
+     * @param encoder {@link PasswordEncoder}
+     * @return {@link CommandLineRunner}
+     */
     @Bean
     CommandLineRunner initDatabase(JpaProductRepository productRepository, PasswordEncoder encoder) {
         return args -> {
@@ -23,7 +33,8 @@ public class DataInitializer {
                 var p1 = ProductEntity.builder()
                         .category("Balai")
                         .code("code1")
-                        .description("C'est un simple balai pour les moldus mais les sorciers l'aprécient particulierement pour son confort et sa vitesse lorsqu'ils volent dessus.")
+                        .description("C'est un simple balai pour les moldus mais les sorciers l'aprécient particulierement "
+                                + "pour son confort et sa vitesse lorsqu'ils volent dessus.")
                         .image("nimbus2026")
                         .internalReference(UUID.randomUUID())
                         .name("Super Nimbus 2026 Ultra")
@@ -35,7 +46,9 @@ public class DataInitializer {
                 var p2 = ProductEntity.builder()
                         .category("Balai")
                         .code("code2")
-                        .description("Ce n'est pas un simple balai. Avec celui-ci, aucune poussière ne resiste et celà dès le premier coup de balai. Votre sol restera propre pendant 1 semaine. C'est pour ça qu'on l'appelle le balaie futur.")
+                        .description("Ce n'est pas un simple balai. Avec celui-ci, aucune poussière ne resiste et celà dès le "
+                                + "premier coup de balai. Votre sol restera propre pendant 1 semaine. C'est pour ça qu'on "
+                                + "l'appelle le balaie futur.")
                         .image("balaieLeFuture")
                         .internalReference(UUID.randomUUID())
                         .name("Balaie le futur")
@@ -59,7 +72,8 @@ public class DataInitializer {
                 var p4 = ProductEntity.builder()
                         .category("Balai")
                         .code("code4")
-                        .description("C'est un simple balai pour les moldus mais les sorciers l'aprécient particulierement pour son confort et sa vitesse lorsqu'ils volent dessus.")
+                        .description("C'est un simple balai pour les moldus mais les sorciers l'aprécient particulierement pour "
+                                + "son confort et sa vitesse lorsqu'ils volent dessus.")
                         .image("nimbus2000")
                         .internalReference(UUID.randomUUID())
                         .name("Nimbus 2000")
@@ -71,7 +85,9 @@ public class DataInitializer {
                 var p5 = ProductEntity.builder()
                         .category("Balai")
                         .code("code5")
-                        .description("Ce n'est pas un simple balai. Avec celui-ci, aucune poussière ne resiste et celà dès le premier coup de balai. Votre sol restera propre pendant 1 semaine. C'est pour ça qu'on l'appelle le balaie futur.")
+                        .description("Ce n'est pas un simple balai. Avec celui-ci, aucune poussière ne resiste et celà dès le "
+                                + "premier coup de balai. Votre sol restera propre pendant 1 semaine. C'est pour ça qu'on "
+                                + "l'appelle le balaie futur.")
                         .image("balaieLeFuture")
                         .internalReference(UUID.randomUUID())
                         .name("Balaie le futur et même le passé")

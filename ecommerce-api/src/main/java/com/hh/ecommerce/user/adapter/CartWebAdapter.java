@@ -14,6 +14,10 @@ import com.hh.ecommerce.user.port.input.IRemoveFromCartPort;
 
 import jakarta.validation.Valid;
 
+/**
+ * Adapteur permettant la liaison entre la couche API et la couche APPLICATION pour les cas
+ * d'utilisations liés aux 'Carts'.
+ */
 @Component
 public class CartWebAdapter {
 
@@ -25,6 +29,14 @@ public class CartWebAdapter {
     
     private CartItemMapper cartItemMapper;
     
+    /**
+     * Constructeur.
+     * 
+     * @param addToCartPort {@link IAddToCartPort}
+     * @param getCartPort {@link IGetCartPort}
+     * @param removeFromCartPort {@link IRemoveFromCartPort}
+     * @param cartItemMapper {@link CartItemMapper}
+     */
     public CartWebAdapter(IAddToCartPort addToCartPort,
             IGetCartPort getCartPort,
             IRemoveFromCartPort removeFromCartPort,
@@ -36,17 +48,28 @@ public class CartWebAdapter {
         this.cartItemMapper = cartItemMapper;
     }
 
+    /**
+     * Adapteur pour le cas d'utilisation : Récuperation du panier via 'email'.
+     * 
+     * @param email {@link String}
+     * @return Liste de {@link CartItemDto}
+     */
     public List<CartItemDto> getCart(String email) {
         var cart = getCartPort.execute(email);
         return cartItemMapper.toDtos(cart.getItems());
     }
 
+    /**
+     * Adapteur pour le cas d'utilisation : Ajouter ou retirer une quantité d'un produit.
+     * 
+     * @param productRef {@link UUID}
+     * @param dataIn {@link UpdateUserCartRequestDto}
+     */
     public void addOrRemoveToCart(UUID productRef, @Valid UpdateUserCartRequestDto dataIn) {
         if(dataIn.quantity() >= 0) {
             addToCartPort.execute(dataIn.email(), productRef, dataIn.quantity());
         } else {
             removeFromCartPort.execute(dataIn.email(), productRef, Math.abs(dataIn.quantity()));
         }
-        
     }
 }

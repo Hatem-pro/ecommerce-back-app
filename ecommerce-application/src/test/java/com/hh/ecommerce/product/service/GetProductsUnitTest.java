@@ -1,4 +1,4 @@
-package com.hh.ecommerce.product.application;
+package com.hh.ecommerce.product.service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -32,7 +32,7 @@ class GetProductsUnitTest {
 
     @BeforeEach
     void setUp() {
-        this.getProducts = new ProductService(productRepository);
+        this.getProducts = new GetProducts(productRepository);
     }
 
     @DisplayName("Quand on recherche les produits du catalogue, alors le catalogue est récupéré et retourné.")
