@@ -19,8 +19,7 @@ jobs:
         java-version: '21'
         distribution: 'temurin'
         cache: maven
-        
-        
+    
     - name: Run Checkstyle Quality Control
       run: mvn checkstyle:check
     
