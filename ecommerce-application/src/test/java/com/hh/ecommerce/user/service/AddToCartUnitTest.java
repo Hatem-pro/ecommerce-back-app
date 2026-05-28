@@ -1,4 +1,4 @@
-package com.hh.ecommerce.user.application;
+package com.hh.ecommerce.user.service;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -110,9 +110,4 @@ public class AddToCartUnitTest {
         // THEN
         Mockito.verify(userRepository, Mockito.never()).save(ArgumentMatchers.any());
     }
-    
-    
-    // TODO Quand un produit est ajouter dans le panier d'un user, alors le stock du produit concerné diminue de la quantité ajouté
-    
-    // TODO Quand un produit est ajouté avec une quantité supérieur au stock disponible, alors ca échoue
 }

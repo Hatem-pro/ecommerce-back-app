@@ -15,6 +15,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Classe entity pour un produit.
+ */
 @Entity
 @Table(name = "products")
 @Getter
@@ -24,44 +27,44 @@ import lombok.Setter;
 @Builder
 public class ProductEntity {
 
-    /** Identifiant technique du produit */
+    /** Identifiant technique du produit. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    /** Code du produit */
+    /** Code du produit. */
     @Column(unique = true)
     private String code;
     
-    /** Identifiant technique du produit */
+    /** Identifiant technique du produit. */
     @Column(unique = true)
     private String name;
     
-    /** Description du produit */
+    /** Description du produit. */
     @Column(nullable = false)
     private String description;
     
-    /** Identifiant permettant de retrouver l'image */
+    /** Identifiant permettant de retrouver l'image. */
     @Column(nullable = false)
     private String image;
     
-    /** Catégorie de produit */
+    /** Catégorie de produit. */
     @Column(nullable = false)
     private String category;
     
-    /** Prix du produit */
+    /** Prix du produit. */
     @Column(nullable = false)
     private BigDecimal price;
     
-    /** Quantité disponible */
+    /** Quantité disponible. */
     @Column(nullable = false)
     private Integer quantity;
     
-    /** Référence interne du produit */
+    /** Référence interne du produit. */
     @Column(unique = true)
     private UUID internalReference;
     
-    /** Version du produit */
+    /** Version du produit. */
     @Column(nullable = false)
     private long version;
 }

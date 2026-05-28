@@ -8,12 +8,15 @@ import com.hh.ecommerce.common.exception.InvalidArgumentQuantityException;
 import com.hh.ecommerce.user.exception.InvalidCartQuantityException;
 
 /**
- * Un panier de produits
+ * Domaine panier.
  */
 public class Cart {
 
     private final List<CartItem> items;
 
+    /**
+     * Constructeur.
+     */
     public Cart() {
         this.items = new ArrayList<>();
     }
@@ -23,7 +26,7 @@ public class Cart {
     }
 
     /**
-     * Ajoute une quantité d'un produit au panier
+     * Ajoute une quantité d'un produit au panier.
      * 
      * @param productInternalReference {@link UUID}
      * @param quantity int
@@ -51,7 +54,7 @@ public class Cart {
     }
     
     /**
-     * Retire une quantité d'un produit au panier
+     * Retire une quantité d'un produit au panier.
      * 
      * @param productInternalReference {@link UUID}
      * @param quantity int
@@ -77,23 +80,47 @@ public class Cart {
         }
     }
     
+    /**
+     * Getter de 'items'.
+     * 
+     * @return Liste de {@link CartItem}
+     */
     public List<CartItem> getItems() {
         return items;
     }
     
+    /**
+     * Initialise le buildeur de la classe {@link Cart}.
+     * 
+     * @return {@link Builder}
+     */
     public static Builder builder() {
         return new Builder();
     }
     
+    /**
+     * Builder de {@link Cart}.
+     */
     public static class Builder {
         
         private List<CartItem> items;
         
+        /**
+         * Ajoute 'items' au builder.
+         * 
+         * @param items Liste de {@link CartItem}
+         * @return {@link Builder}
+         */
         public Builder items(List<CartItem> items) {
             this.items = items;
             return this;
         }
         
+        /**
+         * Initialise le {@link Cart}.
+         * 
+         * @return {@link Cart}
+         */
         public Cart build() {
             
             if(this.items == null) {

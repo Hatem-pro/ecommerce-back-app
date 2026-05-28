@@ -16,7 +16,7 @@ import com.hh.ecommerce.user.exception.InvalidCartQuantityException;
 @ExtendWith(MockitoExtension.class)
 class CartItemUnitTest {
 
-    @DisplayName("Lors du retrait d'une quantité plus grande que la quantité présente du produitalors une InvalidCartQuantityException est levée")
+    @DisplayName("Lors du retrait d'une quantité plus grande que la quantité présente du produit, alors une InvalidCartQuantityException est levée")
     @Test
     void shouldThrowsInvalidCartQuantityException() {
      

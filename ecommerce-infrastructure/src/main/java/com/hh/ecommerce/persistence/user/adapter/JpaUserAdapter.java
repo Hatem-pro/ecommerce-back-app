@@ -12,6 +12,9 @@ import com.hh.ecommerce.user.port.output.IUserRepositoryPort;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Adpateur qui implémente {@link IUserRepositoryPort}.
+ */
 @RequiredArgsConstructor
 @Component
 @Transactional
@@ -21,12 +24,14 @@ public class JpaUserAdapter implements IUserRepositoryPort {
     
     private final UserEntityMapper userMapper;
     
+    /** {@inheritDoc} */
     @Override
     public boolean existsByEmail(String email) {
         
         return userRepository.existsByEmail(email);
     }
 
+    /** {@inheritDoc} */
     @Override
     public Optional<User> findByEmail(String email) {
         
@@ -34,6 +39,7 @@ public class JpaUserAdapter implements IUserRepositoryPort {
         return optionalUserEntity.isPresent() ? Optional.of(userMapper.toModel(optionalUserEntity.get())) : Optional.empty();
     }
 
+    /** {@inheritDoc} */
     @Override
     public void save(User user) {
         
@@ -47,5 +53,4 @@ public class JpaUserAdapter implements IUserRepositoryPort {
             userRepository.save(userEntity);
         }
     }
-
 }

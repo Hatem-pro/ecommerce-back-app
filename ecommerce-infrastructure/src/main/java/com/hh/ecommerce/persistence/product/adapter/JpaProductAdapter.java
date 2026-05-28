@@ -14,6 +14,9 @@ import com.hh.ecommerce.product.port.output.IProductRepositoryPort;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Adpateur qui implémente {@link IProductRepositoryPort}.
+ */
 @RequiredArgsConstructor
 @Component
 @Transactional
@@ -23,27 +26,32 @@ public class JpaProductAdapter implements IProductRepositoryPort {
     
     private final ProductEntityMapper productMapper;
 
+    /** {@inheritDoc} */
     @Override
     public void deleteByInternalReference(UUID internalReference) {
         
         productRepository.deleteByInternalReference(internalReference);
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean existsByCode(String code) {
         return productRepository.existsByCode(code);
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean existsByInternalReference(UUID internalReference) {
         return productRepository.existsByInternalReference(internalReference);
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean existsByName(String name) {
         return productRepository.existsByName(name);
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<Product> findAll() {
         
@@ -51,13 +59,16 @@ public class JpaProductAdapter implements IProductRepositoryPort {
         return productMapper.toModels(productEntityList);
     }
 
+    /** {@inheritDoc} */
     @Override
     public Optional<Product> findByInternalReference(UUID internalReference) {
         
         var optionalProductEntity = productRepository.findByInternalReference(internalReference);
-        return optionalProductEntity.isPresent() ? Optional.of(productMapper.toModel(optionalProductEntity.get())) : Optional.empty();
+        return optionalProductEntity.isPresent() ? Optional.of(productMapper.toModel(optionalProductEntity.get())) 
+                : Optional.empty();
     }
 
+    /** {@inheritDoc} */
     @Override
     public void save(Product product) {
 

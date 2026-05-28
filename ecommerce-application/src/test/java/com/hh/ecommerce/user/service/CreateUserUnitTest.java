@@ -1,4 +1,4 @@
-package com.hh.ecommerce.user.application;
+package com.hh.ecommerce.user.service;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +15,6 @@ import com.hh.ecommerce.user.model.User;
 import com.hh.ecommerce.user.port.input.ICreateUserPort;
 import com.hh.ecommerce.user.port.output.IPasswordHasherPort;
 import com.hh.ecommerce.user.port.output.IUserRepositoryPort;
-import com.hh.ecommerce.user.service.UserChecker;
 
 /**
  * Tests unitaires liés au cas d'utilisation spécifié par l'interface {@link ICreateUserPort}
@@ -46,7 +45,8 @@ public class CreateUserUnitTest {
         
         // GIVEN
         var password = "password";
-        var userCommand = new CreateUserCommand("Username", "username@exemple.com", password);
+        var email = "username@exemple.com";
+        var userCommand = new CreateUserCommand("Username", email, password);
         
         // stub
         Mockito.when(passwordHasher.hash(password)).thenReturn(password + "hashed");
@@ -55,8 +55,12 @@ public class CreateUserUnitTest {
         var userOut = createUser.execute(userCommand);
         
         // THEN
+        var inOrder = Mockito.inOrder(userChecker, userRepository);
         var captor = ArgumentCaptor.forClass(User.class);
-        Mockito.verify(userRepository).save(captor.capture());
+        
+        // Verifie que le service du domaine a bien été appelé avant la sauvegarde
+        inOrder.verify(userChecker).checkEmail(captor.capture());
+        inOrder.verify(userRepository).save(captor.getValue());
         
         // Verification des données d'entrée
         Assertions.assertEquals(userCommand.email(), userOut.getEmail());

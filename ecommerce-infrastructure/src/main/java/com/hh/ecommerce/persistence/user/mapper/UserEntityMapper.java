@@ -7,6 +7,9 @@ import com.hh.ecommerce.user.model.User;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Mapper permettant la transformation de {@link User} en {@link UserEntity} et inversement.
+ */
 @RequiredArgsConstructor
 @Component
 public class UserEntityMapper {
@@ -14,7 +17,7 @@ public class UserEntityMapper {
     private final CartEntityMapper cartMapper;
 
     /**
-     * Crée un model à partir de l'entity
+     * Crée un model à partir de l'entity.
      * 
      * @param entity {@link UserEntity}
      * @return {@link User}
@@ -32,7 +35,7 @@ public class UserEntityMapper {
     }
     
     /**
-     * Crée une entity à partir du model
+     * Crée une entity à partir du model.
      * 
      * @param model {@link User}
      * @return {@link UserEntity}
@@ -50,7 +53,7 @@ public class UserEntityMapper {
     }
     
     /**
-     * Mets à jour l'entity avec les données du model
+     * Mets à jour l'entity avec les données du model.
      * 
      * @param entity {@link UserEntity}
      * @param model {@link User}

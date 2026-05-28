@@ -11,6 +11,9 @@ import com.hh.ecommerce.user.model.CartItem;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Mapper permettant la transformation de {@link Cart} en {@link CartEntity} et inversement.
+ */
 @RequiredArgsConstructor
 @Component
 public class CartEntityMapper {
@@ -18,7 +21,7 @@ public class CartEntityMapper {
     private final CartItemEntityMapper cartItemMapper;
     
     /**
-     * Crée un model à partir de l'entity
+     * Crée un model à partir de l'entity.
      * 
      * @param entity {@link CartEntity}
      * @return {@link Cart}
@@ -38,7 +41,7 @@ public class CartEntityMapper {
     }
     
     /**
-     * Crée une entity à partir du model
+     * Crée une entity à partir du model.
      * 
      * @param model {@link Cart}
      * @return {@link CartEntity}
@@ -55,7 +58,7 @@ public class CartEntityMapper {
     }
 
     /**
-     * Mets à jour l'entity avec les données du model
+     * Mets à jour l'entity avec les données du model.
      * 
      * @param entity {@link CartEntity}
      * @param model {@link Cart}

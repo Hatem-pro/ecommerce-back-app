@@ -15,7 +15,7 @@
     <dependencies>
         <dependency>
             <groupId>com.hh.ecommerce</groupId>
-            <artifactId>ecommerce-domain</artifactId>
+            <artifactId>ecommerce-application</artifactId>
             <version>${project.version}</version>
         </dependency>
 

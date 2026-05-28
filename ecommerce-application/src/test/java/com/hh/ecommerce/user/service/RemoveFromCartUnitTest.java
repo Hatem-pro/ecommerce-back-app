@@ -1,4 +1,4 @@
-package com.hh.ecommerce.user.application;
+package com.hh.ecommerce.user.service;
 
 import java.util.Optional;
 import java.util.UUID;

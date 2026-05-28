@@ -11,6 +11,7 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.hh.ecommerce.user.exception.UserEmailAlreadyExistsException;
+import com.hh.ecommerce.user.model.User;
 import com.hh.ecommerce.user.port.output.IUserRepositoryPort;
 
 /**
@@ -35,14 +36,20 @@ class UserCheckerUnitTest {
     void shouldDoNothing() {
         
         // GIVEN
-        String email = "email@exemple.com";
+        var user = User.createNew()
+                .username("username")
+                .email("email@exemple.com")
+                .password("pwd")
+                .build();
+        
+        // stub
         Mockito.when(userRepository.existsByEmail(ArgumentMatchers.any())).thenReturn(false);
         
         // WHEN
-        userChecker.checkEmail(email);
+        userChecker.checkEmail(user);
         
         // THEN
-        Mockito.verify(userRepository).existsByEmail(email);
+        Mockito.verify(userRepository).existsByEmail(user.getEmail());
     }
     
     @DisplayName("Si l'email fourni est déjà existant pour un utilisateur, alors une UserEmailAlreadyExistsException est levée")
@@ -50,11 +57,16 @@ class UserCheckerUnitTest {
     void shouldThrowsUserEmailAlreadyExistsException() {
         
         // GIVEN
-        String email = "email@exemple.com";
+        var user = User.createNew()
+                .username("username")
+                .email("email@exemple.com")
+                .password("pwd")
+                .build();
+        
+        // stub
         Mockito.when(userRepository.existsByEmail(ArgumentMatchers.any())).thenReturn(true);
         
         // WHEN THEN
-        Assertions.assertThrows(UserEmailAlreadyExistsException.class, () -> userChecker.checkEmail(email));
-        
+        Assertions.assertThrows(UserEmailAlreadyExistsException.class, () -> userChecker.checkEmail(user));
     }
 }

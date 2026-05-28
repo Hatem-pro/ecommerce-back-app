@@ -1,4 +1,4 @@
-package com.hh.ecommerce.product.application;
+package com.hh.ecommerce.product.service;
 
 import java.math.BigDecimal;
 import java.util.stream.Stream;
@@ -18,8 +18,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.hh.ecommerce.product.exception.InvalidProductPriceException;
 import com.hh.ecommerce.product.exception.InvalidProductQuantityException;
 import com.hh.ecommerce.product.exception.MissingProductDataException;
-import com.hh.ecommerce.product.exception.ProductCodeAlreadyExistsException;
-import com.hh.ecommerce.product.exception.ProductNameAlreadyExistsException;
 import com.hh.ecommerce.product.model.CreateProductCommand;
 import com.hh.ecommerce.product.model.Product;
 import com.hh.ecommerce.product.port.input.ICreateProduct;
@@ -34,12 +32,15 @@ class CreateProductUnitTest {
     @Mock
     private IProductRepositoryPort productRepository;
     
+    @Mock
+    private IProductChecker productChecker;
+    
     /** Cas d'utilisation testé */
     private ICreateProduct createProduct;
     
     @BeforeEach
     void setUp() {
-        this.createProduct = new ProductService(productRepository);
+        this.createProduct = new CreateProduct(productRepository, productChecker);
     }
     
     @DisplayName("Quand on crée un produit, alors la sauvegarde du produit est lancée avec une référence interne, une version et les données d’entrée renseignées.")
@@ -53,8 +54,12 @@ class CreateProductUnitTest {
         var productOut = createProduct.createProduct(productCommand);
         
         // THEN
+        var inOrder = Mockito.inOrder(productChecker, productRepository);
         var productCaptor = ArgumentCaptor.forClass(Product.class);
-        Mockito.verify(productRepository).save(productCaptor.capture());
+        inOrder.verify(productChecker).checkNameAndCode(productCaptor.capture());
+        inOrder.verify(productRepository).save(productCaptor.getValue());
+        
+        
         
         // Verification des données d'entrée
         Assertions.assertEquals(productCommand.category(), productOut.getCategory());
@@ -69,35 +74,6 @@ class CreateProductUnitTest {
         Assertions.assertSame(productCaptor.getValue(), productOut);
         Assertions.assertEquals(productCaptor.getValue().getInternalReference(), productOut.getInternalReference());
         Assertions.assertEquals(productCaptor.getValue().getVersion(), productOut.getVersion());
-    }
-    
-    @DisplayName("Quand on tente de créer un produit avec un 'name' déja existant, alors le service renvoie une ProductNameAlreadyExistsException.")
-    @Test
-    void shouldThrowsProductNameAlreadyExistsException() {
-        
-        // GIVEN
-        var productCommand = new CreateProductCommand("produit01", "nomProduit", "description du produit", "imageProduit01", "categorie1", BigDecimal.TEN, 10);
-        
-        // stub
-        Mockito.when(productRepository.existsByName(productCommand.name())).thenReturn(true);
-        
-        // WHEN THEN
-        Assertions.assertThrows(ProductNameAlreadyExistsException.class, () -> createProduct.createProduct(productCommand));
-    }
-    
-    @DisplayName("Quand on tente de créer un produit avec un 'code' déja existant, alors le service renvoie une ProductCodeAlreadyExistsException.")
-    @Test
-    void shouldThrowsProductCodeAlreadyExistsException() {
-        
-        // GIVEN
-        var productCommand = new CreateProductCommand("produit01", "nomProduit", "description du produit", "imageProduit01", "categorie1", BigDecimal.TEN, 10);
-        
-        // stub
-        Mockito.when(productRepository.existsByName(productCommand.name())).thenReturn(false);
-        Mockito.when(productRepository.existsByCode(productCommand.code())).thenReturn(true);
-        
-        // WHEN THEN
-        Assertions.assertThrows(ProductCodeAlreadyExistsException.class, () -> createProduct.createProduct(productCommand));
     }
     
     @DisplayName("Quand on tente de créer un produit avec un prix négatif ou nul, alors le service renvoie une InvalidProductPriceException.") 

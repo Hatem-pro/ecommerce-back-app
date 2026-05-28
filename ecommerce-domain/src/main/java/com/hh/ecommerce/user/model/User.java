@@ -6,29 +6,29 @@ import com.hh.ecommerce.user.exception.MissingUserDataException;
 import com.hh.ecommerce.user.exception.UserIllegalStateException;
 
 /**
- * Objet metier pour un utilisateur
+ * Domaine: Utilisateur.
  */
 public class User {
     
-    /** Référence interne de l'utilisateur */
+    /** Référence interne de l'utilisateur. */
     private final UUID internalReference;
 
-    /** Nom d'utilisateur */
+    /** Nom d'utilisateur. */
     private final String username;
     
-    /** Email de l'utilisateur */
+    /** Email de l'utilisateur. */
     private final String email;
     
-    /** Mot de passe crypté */
+    /** Mot de passe crypté. */
     private final String password;
     
-    /** Panier de l'utilisateur */
+    /** Panier de l'utilisateur. */
     private final Cart cart;
     
-    /** Donnée technique : Vaut true dès qu'une modification a été apporté sur l'objet courant */
+    /** Donnée technique : Vaut true dès qu'une modification a été apporté sur l'objet courant. */
     private boolean isDirty = false;
     
-    /** Version de l'instance */
+    /** Version de l'instance. */
     private long version;
 
     private User(Builder builder) {
@@ -41,7 +41,7 @@ public class User {
     }
     
     /**
-     * Ajoute une quantité d'un produit au panier du user
+     * Ajoute une quantité d'un produit au panier du user.
      * 
      * @param productInternalReference {@link UUID}
      * @param quantity int
@@ -53,7 +53,7 @@ public class User {
     }
     
     /**
-     * Retire une quantité d'un produit au panier du user
+     * Retire une quantité d'un produit au panier du user.
      * 
      * @param productInternalReference {@link UUID}
      * @param quantity int
@@ -75,39 +75,80 @@ public class User {
         }
     }
     
+    /**
+     * Redéfinition de la méthode equals : Vérifie l'égalité des champs.
+     * 
+     * @param other {@link User}
+     * @return boolean
+     */
     public boolean equals(User other) {
-        var res = this.internalReference.equals(other.internalReference) &&
-                this.email.equals(other.email) &&
-                this.username.equals(other.username) &&
-                this.password.equals(other.password);
+        var res = this.internalReference.equals(other.internalReference) 
+                && this.email.equals(other.email)
+                && this.username.equals(other.username)
+                && this.password.equals(other.password);
         
         return res;
     }
     
+    /**
+     * Getter de internalReference.
+     * 
+     * @return {@link UUID}
+     */
     public UUID getInternalReference() {
         return internalReference;
     }
 
+    /**
+     * Getter de username.
+     * 
+     * @return {@link String}
+     */
     public String getUsername() {
         return username;
     }
 
+    /**
+     * Getter de email.
+     * 
+     * @return {@link String}
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * Getter de password.
+     * 
+     * @return {@link String}
+     */
     public String getPassword() {
         return password;
     }
 
+    /**
+     * Getter de cart.
+     * 
+     * @return {@link Cart}
+     */
     public Cart getCart() {
         return cart;
     }
 
+    /**
+     * Getter de version.
+     * 
+     * @return {@link long}
+     */
     public long getVersion() {
         return version;
     }
 
+    /**
+     * Initialise un Builder de la classe pour la création d'un utilisateur.
+     * 
+     * @return {@link Builder}
+     */
     public static Builder createNew() {
         return new Builder()
                 .cart(Cart.builder().build())
@@ -115,6 +156,11 @@ public class User {
                 .version(1L);
     }
     
+    /**
+     * Initialise un Builder de la classe pour récupérer un utilisateur existant.
+     * 
+     * @return {@link Builder}
+     */
     public static Builder fromPersistence(UUID internalReference, Long version, Cart cart) {
         
         UserIllegalStateException.checkPresence(internalReference, "internalReference");
@@ -127,6 +173,9 @@ public class User {
                 .version(version.longValue());
     }
     
+    /**
+     * Builder de la classe {@link User}.
+     */
     public static class Builder {
         
         private UUID internalReference;
@@ -136,16 +185,34 @@ public class User {
         private Cart cart;
         private long version;
         
+        /**
+         * Ajoute 'username' au builder.
+         * 
+         * @param username {@link String}
+         * @return {@link Builder}
+         */
         public Builder username(String username) {
             this.username = username;
             return this;
         }
         
+        /**
+         * Ajoute 'email' au builder.
+         * 
+         * @param email {@link String}
+         * @return {@link Builder}
+         */
         public Builder email(String email) {
             this.email = email;
             return this;
         }
         
+        /**
+         * Ajoute 'password' au builder.
+         * 
+         * @param password {@link String}
+         * @return {@link Builder}
+         */
         public Builder password(String password) {
             this.password = password;
             return this;
@@ -166,6 +233,11 @@ public class User {
             return this;
         }
         
+        /**
+         * Initialise le {@link User}.
+         * 
+         * @return {@link User}
+         */
         public User build() {
             
             MissingUserDataException.checkPresence(this.email, "email");
